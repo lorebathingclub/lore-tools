@@ -122,7 +122,7 @@
             <option value="AM">AM</option>
             <option value="PM">PM</option>
             <option value="Closing Standard">Closing: Standard</option>
-            <option value="Closing Deep Clean">Closing: Deep Clean (Mon/Fri)</option>
+            <option value="Closing Deep Clean">Closing: Deep Clean (Tue/Fri)</option>
           </select>
         </div>
       </div>
@@ -412,8 +412,8 @@ function clearErrors(){
   document.getElementById('errorBanner').classList.remove('show');
 }
 
-// Deep Clean closings run Mon (1) and Fri (5); every other night is Standard.
-const DEEP_CLEAN_DOW = [1, 5];
+// Deep Clean closings run Tue (2) and Fri (5); every other night is Standard.
+const DEEP_CLEAN_DOW = [2, 5];
 const DOW_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 // Returns an error message if the chosen closing type doesn't match the date's weekday, else ''.
@@ -423,10 +423,10 @@ function dayMismatchMessage(dateStr, shiftVal){
   const dow = new Date(p[0], p[1]-1, p[2]).getDay();
   const isDeepNight = DEEP_CLEAN_DOW.includes(dow);
   if(shiftVal === 'Closing Deep Clean' && !isDeepNight){
-    return DOW_NAMES[dow] + ' is not a Deep Clean night (Mon/Fri only). Pick Closing: Standard or fix the date.';
+    return DOW_NAMES[dow] + ' is not a Deep Clean night (Tue/Fri only). Pick Closing: Standard or fix the date.';
   }
   if(shiftVal === 'Closing Standard' && isDeepNight){
-    return DOW_NAMES[dow] + ' is a Deep Clean night. Pick Closing: Deep Clean (Mon/Fri) or fix the date.';
+    return DOW_NAMES[dow] + ' is a Deep Clean night. Pick Closing: Deep Clean (Tue/Fri) or fix the date.';
   }
   return '';
 }
