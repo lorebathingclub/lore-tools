@@ -180,7 +180,7 @@
     </div>
 
     <div class="card">
-      <h2>Front Desk Specials</h2>
+      <h2>Membership Sales</h2>
       <label>Front desk specials sold this shift (9 for $99, 3 for $99, or First Time $35)</label>
       <input type="number" id="introOffers" min="0" step="1" placeholder="0">
     </div>
@@ -357,7 +357,7 @@ function submitForm(){
   body += `STAFF ISSUES\n`;
   body += staffNotes.length ? staffNotes.map(i=>'- '+i).join('\n') : '- None';
 
-  body += `\n\nFRONT DESK SPECIALS SOLD\n${introOffers || '0'}`;
+  body += `\n\nMEMBERSHIP SALES\n${introOffers || '0'}`;
 
   const hasNumbers = totalSales||retailSales||totalVisits||peakVolume||peakTime||slowestTime;
   if(hasNumbers){
