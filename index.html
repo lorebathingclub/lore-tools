@@ -367,6 +367,7 @@ function renderSections(){
       const item = document.createElement('div');
       item.className = 'item' + (row.indent ? ' indent' : '') + (idx===0 ? ' first' : '');
       item.dataset.itemId = id;
+      item.dataset.text = row.text;
       item.dataset.label = row.text + (row.cond ? ': ' + row.cond : '');
       item.innerHTML = `
         <label class="item-label">${row.text}${row.cond ? ` <span class="cond">: ${row.cond}</span>` : ''}</label>
@@ -515,6 +516,7 @@ function submitForm(){
 
   let body = `${shift} Checklist, ${date}\nManager: ${manager}\n\n`;
   let issueCount = 0;
+  const issues = [];
 
   document.querySelectorAll('.section').forEach(sec=>{
     const title = sec.querySelector('.section-title').innerText.trim();
@@ -539,12 +541,18 @@ function submitForm(){
         const id = item.dataset.itemId;
         const noteVal = document.querySelector('#note-'+id+' input').value.trim();
         if(noteVal) body += `      note: ${noteVal}\n`;
+        issues.push({ text: item.dataset.text || label, note: noteVal });
       }
     });
     body += `\n`;
   });
 
   body += `FLAGGED\n${finalNotes || 'None'}`;
+
+  body += `\n\n==============================\nISSUES FLAGGED (${issues.length})\n==============================\n`;
+  body += issues.length
+    ? issues.map((x,i)=>`${i+1}. ${x.text}${x.note ? ': ' + x.note : ''}`).join('\n')
+    : 'None';
 
   const subject = `${shift} Checklist ${date}${issueCount ? ', ' + issueCount + ' issue(s)' : ''}`;
   lastMailtoUrl = `mailto:${MANAGEMENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
